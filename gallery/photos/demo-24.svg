@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="651" viewBox="0 0 800 651">
+  <defs>
+    <linearGradient id="g" gradientTransform="rotate(131)">
+      <stop offset="0%" stop-color="#101c2a"/>
+      <stop offset="55%" stop-color="#27506b"/>
+      <stop offset="100%" stop-color="#8fb8d6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="651" fill="url(#g)"/>
+  <circle cx="219" cy="430" r="139" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="457" cy="464" r="91" fill="rgba(0,0,0,0.12)"/>
+  <text x="40" y="611" font-family="Georgia, serif" font-size="30" fill="rgba(255,255,255,0.72)">24</text>
+</svg>

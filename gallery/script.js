@@ -6,9 +6,9 @@
 // "photos/" à côté de ce script, puis listez-les ci-dessous, par exemple :
 //   { src: "photos/plage.jpg", caption: "Côte au matin" }
 // Les hauteurs variées se gèrent toutes seules (grille en maçonnerie).
-// Par défaut, 18 images de démonstration locales sont chargées.
+// Par défaut, 50 images de démonstration locales sont chargées.
 
-const PHOTOS = Array.from({ length: 18 }, (_, i) => {
+const PHOTOS = Array.from({ length: 50 }, (_, i) => {
   const name = `photos/demo-${String(i + 1).padStart(2, "0")}.svg`;
   return { src: name, full: name, caption: `Image ${String(i + 1).padStart(2, "0")}` };
 });
