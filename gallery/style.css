@@ -22,6 +22,66 @@ body {
   overflow-x: hidden;
 }
 
+/* ---------- Lien IUT Lille (haut droite) ---------- */
+.brand-link {
+  position: fixed;
+  top: 1.6rem;
+  right: 1.8rem;
+  z-index: 50;
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  transition: border-color 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.brand-link span {
+  position: relative;
+  z-index: 1;
+  font-size: 0.78rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text);
+  transition: color 0.5s var(--ease);
+}
+
+/* Lueur animée, révélée en fondu au survol puis en boucle continue */
+.brand-link::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 0deg,
+    var(--accent),
+    #e7d9c2,
+    var(--accent),
+    #b9a079,
+    var(--accent)
+  );
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+  animation: spin-glow 4s linear infinite;
+}
+
+.brand-link:hover {
+  border-color: rgba(216, 195, 165, 0.5);
+  transform: translateY(-1px);
+}
+.brand-link:hover::before { opacity: 0.9; }
+.brand-link:hover span { color: #141414; }
+
+@keyframes spin-glow {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 640px) {
+  .brand-link { top: 1rem; right: 1rem; padding: 0.5rem 0.9rem; }
+  .brand-link span { font-size: 0.68rem; letter-spacing: 0.18em; }
+}
+
 /* ---------- Hero ---------- */
 .hero {
   min-height: 92vh;
