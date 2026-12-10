@@ -52,7 +52,10 @@ body {
 .brand-link::before {
   content: "";
   position: absolute;
-  inset: -40%;
+  top: 50%;
+  left: 50%;
+  width: 340%;
+  aspect-ratio: 1 / 1;
   background: conic-gradient(
     from 0deg,
     var(--accent),
@@ -74,7 +77,8 @@ body {
 .brand-link:hover span { color: #141414; }
 
 @keyframes spin-glow {
-  to { transform: rotate(360deg); }
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
 @media (max-width: 640px) {
