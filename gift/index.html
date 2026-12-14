@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Un cadeau pour toi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Floating ambient hearts -->
+  <div class="ambient" aria-hidden="true"></div>
+
+  <main class="stage">
+    <h1 class="title">Un petit cadeau&nbsp;<span>pour toi</span></h1>
+
+    <div class="scene">
+      <div class="gift" id="gift" data-state="closed">
+
+        <!-- Soft shadow on the ground -->
+        <div class="ground-shadow" aria-hidden="true"></div>
+
+        <!-- Inside of the box (revealed when the lid is removed) -->
+        <div class="box-inside" aria-hidden="true">
+          <div class="box-inside-wall"></div>
+
+          <!-- Little bits of tissue paper poking out -->
+          <div class="papers" id="papers" role="button" tabindex="0"
+               aria-label="Petits bouts de papier qui dépassent">
+            <span class="paper paper--1"></span>
+            <span class="paper paper--2"></span>
+            <span class="paper paper--3"></span>
+            <span class="paper paper--4"></span>
+            <span class="paper paper--5"></span>
+          </div>
+
+          <!-- The two envelopes that rise out of the box -->
+          <div class="envelopes" id="envelopes">
+
+            <!-- Envelope 1 : photos -->
+            <div class="envelope envelope--photos" id="envPhotos"
+                 role="button" tabindex="0" aria-label="Enveloppe de photos">
+              <div class="env-body">
+                <div class="env-back"></div>
+                <div class="env-peek env-peek--photos"></div>
+                <div class="env-flap"></div>
+                <div class="env-pocket"></div>
+                <span class="env-label">Nos photos</span>
+                <span class="env-seal">✦</span>
+              </div>
+            </div>
+
+            <!-- Envelope 2 : letter -->
+            <div class="envelope envelope--letter" id="envLetter"
+                 role="button" tabindex="0" aria-label="Enveloppe avec une lettre">
+              <div class="env-body">
+                <div class="env-back"></div>
+                <div class="env-peek env-peek--letter"></div>
+                <div class="env-flap"></div>
+                <div class="env-pocket"></div>
+                <span class="env-label">Une lettre</span>
+                <span class="env-seal">♥</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Front wall of the box base -->
+        <div class="box-front">
+          <div class="box-front-sheen"></div>
+          <div class="ribbon ribbon--v"></div>
+        </div>
+
+        <!-- The lid (lifts off) -->
+        <div class="box-lid" id="lid" role="button" tabindex="0"
+             aria-label="Couvercle du cadeau">
+          <div class="lid-top"></div>
+          <div class="lid-face">
+            <div class="lid-sheen"></div>
+          </div>
+          <div class="ribbon ribbon--lid-v"></div>
+          <div class="ribbon ribbon--lid-h"></div>
+
+          <!-- The bow (untie on click) -->
+          <div class="bow" id="bow" role="button" tabindex="0"
+               aria-label="Nœud du cadeau">
+            <span class="bow-tail bow-tail--left"></span>
+            <span class="bow-tail bow-tail--right"></span>
+            <span class="bow-loop bow-loop--left"></span>
+            <span class="bow-loop bow-loop--right"></span>
+            <span class="bow-knot"></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="hint" id="hint">Appuie sur le nœud du cadeau&nbsp;🎀</p>
+
+    <button class="reset" id="reset" aria-label="Recommencer">↺ Recommencer</button>
+  </main>
+
+  <!-- ===== Reveal overlay (photos / letter) ===== -->
+  <div class="reveal" id="reveal" aria-hidden="true">
+    <div class="reveal-backdrop" id="revealBackdrop"></div>
+
+    <!-- Photos panel -->
+    <div class="reveal-panel reveal-panel--photos" id="panelPhotos">
+      <button class="reveal-close" data-close aria-label="Fermer">←</button>
+      <h2 class="reveal-title">Nos photos ✿</h2>
+      <div class="photo-fan" id="photoFan"></div>
+      <p class="reveal-note" id="photoNote"></p>
+    </div>
+
+    <!-- Letter panel -->
+    <div class="reveal-panel reveal-panel--letter" id="panelLetter">
+      <button class="reveal-close" data-close aria-label="Fermer">←</button>
+      <div class="letter-card">
+        <div class="letter-sheet">
+          <p class="letter-date">Le 14 décembre</p>
+          <p class="letter-hi">Mon amour,</p>
+          <p>
+            Je ne savais pas comment te le dire, alors j'ai décidé
+            de l'emballer dans une petite boîte rien que pour toi.
+          </p>
+          <p>
+            Chaque jour à tes côtés ressemble à ce cadeau&nbsp;: une
+            surprise que j'ai hâte d'ouvrir. Merci d'être exactement toi.
+          </p>
+          <p class="letter-end">Avec tout mon cœur,</p>
+          <p class="letter-sign">— toi&nbsp;sais&nbsp;qui 💌</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
