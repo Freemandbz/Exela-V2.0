@@ -18,7 +18,13 @@
    (5 photos maximum s'affichent dans l'éventail.)
 ---------------------------------------------------------- */
 const PHOTOS = [
-  // { src: "images/1.jpg", cap: "" },
+  // pos = cadrage du visage dans le cadre (horizontal vertical).
+  // Baisse le 2e % pour remonter sur les têtes, monte-le pour descendre.
+  { src: "images/photo-1.png", cap: "", pos: "50% 30%" },
+  { src: "images/photo-2.jpg", cap: "", pos: "50% 24%" },
+  { src: "images/photo-3.jpg", cap: "", pos: "52% 30%" },
+  { src: "images/photo-4.jpg", cap: "", pos: "50% 22%" },
+  { src: "images/photo-5.jpg", cap: "", pos: "50% 28%" },
 ];
 
 /* ---------------------------------------------------------
@@ -85,6 +91,7 @@ const PHOTOS = [
         const img = document.createElement("img");
         img.src = p.src;
         img.alt = p.cap || "photo";
+        if (p.pos) img.style.objectPosition = p.pos;
         img.onerror = () => img.replaceWith(makePlaceholder(p.ph || "♥"));
         card.appendChild(img);
       } else {

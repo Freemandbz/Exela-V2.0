@@ -1,0 +1,11 @@
+# Les photos personnelles ne sont PAS versionnées : ce dépôt est public.
+# Dépose tes images ici (voir le README) — elles s'affichent en local,
+# et le site montre des cadres "à venir" pour qui clone le dépôt.
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.heic
+# on garde ce dossier et ses fichiers d'aide dans Git :
+!.gitignore
