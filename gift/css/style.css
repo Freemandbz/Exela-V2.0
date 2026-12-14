@@ -716,6 +716,7 @@ body {
   display: grid;
   place-items: center;
   padding: 24px;
+  overflow-y: auto;
   opacity: 0;
   pointer-events: none;
   transition: opacity .4s ease;

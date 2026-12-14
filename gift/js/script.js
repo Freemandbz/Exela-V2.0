@@ -50,6 +50,12 @@ const PHOTOS = [
   const panelLetter = document.getElementById("panelLetter");
   const photoFan    = document.getElementById("photoFan");
   const photoNote   = document.getElementById("photoNote");
+  const letterSheet = document.getElementById("letterSheet");
+
+  // Personal letter (from js/content.js) overrides the default template.
+  if (window.GIFT_CONTENT && window.GIFT_CONTENT.letterHTML && letterSheet) {
+    letterSheet.innerHTML = window.GIFT_CONTENT.letterHTML;
+  }
 
   const HINTS = {
     closed:    "Appuie sur le nœud du cadeau 🎀",
