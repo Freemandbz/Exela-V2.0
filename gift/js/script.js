@@ -87,10 +87,14 @@ const PHOTOS = [
     list.forEach((p) => {
       const card = document.createElement("div");
       card.className = "photo";
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-label", "Mettre cette photo devant");
       if (p.src) {
         const img = document.createElement("img");
         img.src = p.src;
         img.alt = p.cap || "photo";
+        img.draggable = false;
         if (p.pos) img.style.objectPosition = p.pos;
         img.onerror = () => img.replaceWith(makePlaceholder(p.ph || "♥"));
         card.appendChild(img);
@@ -101,11 +105,19 @@ const PHOTOS = [
       cap.className = "photo-cap";
       cap.textContent = p.cap || "";
       card.appendChild(cap);
+      // click / tap → bring this photo to the front
+      card.addEventListener("click", () => promotePhoto(card));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          promotePhoto(card);
+        }
+      });
       photoFan.appendChild(card);
     });
 
     photoNote.textContent = real.length
-      ? ""
+      ? "Appuie sur une photo pour la mettre devant 💕"
       : "Ajoute tes photos dans le dossier images/ ✨";
   }
   function makePlaceholder(symbol) {
@@ -125,6 +137,11 @@ const PHOTOS = [
       const ang = start + i * spread;
       const x = ang * 4.2;                       // px, fan outward
       const y = Math.abs(ang) * 1.5 - 10;        // slight arc dip
+      const fan = `translate(${x}px, ${y}px) rotate(${ang}deg) scale(1)`;
+      card.dataset.fan = fan;                    // remembered resting pose
+      card.dataset.baseZ = String(10 + i);       // stacking in the fan
+      card.classList.remove("is-front");
+      card.style.zIndex = String(10 + i);
       card.style.transition = "none";
       card.style.transform = "translate(0,30px) rotate(0deg) scale(.6)";
       card.style.opacity = "0";
@@ -132,11 +149,34 @@ const PHOTOS = [
       requestAnimationFrame(() => {
         card.style.transition = "";
         card.style.transitionDelay = (0.06 * i) + "s";
-        card.style.transform =
-          `translate(${x}px, ${y}px) rotate(${ang}deg) scale(1)`;
+        card.style.transform = fan;
         card.style.opacity = "1";
       });
     });
+  }
+
+  // bring one photo to the front; the others fall back into the fan.
+  // tapping the photo that is already in front advances to the next one,
+  // so you can flick through them all one after another.
+  function promotePhoto(card) {
+    const cards = [...photoFan.querySelectorAll(".photo")];
+    if (card.classList.contains("is-front") && cards.length > 1) {
+      const idx = cards.indexOf(card);
+      card = cards[(idx + 1) % cards.length];
+    }
+    cards.forEach((c) => {
+      if (c === card) return;
+      c.classList.remove("is-front");
+      c.style.transitionDelay = "0s";
+      c.style.zIndex = c.dataset.baseZ || "10";
+      if (c.dataset.fan) c.style.transform = c.dataset.fan;
+    });
+    card.style.transitionDelay = "0s";
+    card.style.zIndex = "60";
+    card.classList.add("is-front");
+    // upright, centred and a little bigger
+    card.style.transform = "translate(0px, -16px) rotate(0deg) scale(1.12)";
+    burstFromEl(card, 6);
   }
 
   /* ---- little hearts burst ---- */
